@@ -1,31 +1,31 @@
 # oryxcpp
 
-## 构建
+## Build
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 ```
 
-若 `libOTe` 生态未安装在默认路径，可通过 `-DORYX_LIBOTE_PREFIX=<path>` 指定安装目录：
+If the `libOTe` ecosystem is installed in a custom prefix, pass `-DORYX_LIBOTE_PREFIX=<path>`:
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DORYX_LIBOTE_PREFIX=/path/to/libote_install
 cmake --build build -j$(nproc)
 ```
 
-可选 CMake 选项：
-- `-DORYX_BUILD_TESTS=ON|OFF`（默认 `ON`）
-- `-DORYX_BUILD_EXAMPLES=ON|OFF`（默认 `ON`）
-- `-DORYX_USE_MARCH_NATIVE=ON|OFF`（默认 `ON`）
+Optional CMake options:
+- `-DORYX_BUILD_TESTS=ON|OFF` (default `ON`)
+- `-DORYX_BUILD_EXAMPLES=ON|OFF` (default `ON`)
+- `-DORYX_USE_MARCH_NATIVE=ON|OFF` (default `ON`)
 
-## 运行测试与示例
+## Run Tests & Example
 
 ```bash
 ctest --test-dir build --output-on-failure
 ```
 
-或单独运行可执行文件：
+Or run the executables directly:
 
 ```bash
 ./build/fp_mpc_test
@@ -35,16 +35,16 @@ ctest --test-dir build --output-on-failure
 ./build/pii_demo
 ```
 
-## 在项目中使用（CMake）
+## Use in a CMake Project
 
 ```cmake
 add_subdirectory(oryxcpp)
 target_link_libraries(your_target PRIVATE oryxcpp::oryxcpp)
 ```
 
-## API 使用示例
+## Usage Examples
 
-### 1. $\mathbb{F}_p$（`SpdzMpcSystem`）
+### 1. $\mathbb{F}_p$ (`SpdzMpcSystem`)
 
 ```cpp
 #include <thread>
@@ -68,7 +68,7 @@ t0.join();
 t1.join();
 ```
 
-### 2. 椭圆曲线与双线性配对（`OryxMpcSystem`）
+### 2. Elliptic Curve & Bilinear Pairing (`OryxMpcSystem`)
 
 ```cpp
 #include <thread>
@@ -101,13 +101,13 @@ t0.join();
 t1.join();
 ```
 
-### 3. 隐私集合求交信息（`PiiMultiParty`）
+### 3. Private Intersection Information (`PiiMultiParty`)
 
 ```cpp
 #include "oryxcpp/pii.h"
 
 auto nets = oryxcpp::MpcNetwork::SetupLocalNetworks(2);
-// 每个参与方线程内构造各自的 std::vector<oryxcpp::PiiInput> 后调用：
+// Inside each party's thread with its own std::vector<oryxcpp::PiiInput>:
 oryxcpp::PiiOutput out = oryxcpp::PiiMultiParty(
     nets[rank], my_inputs, /*malicious_security=*/true,
     oryxcpp::PreprocMode::LibOTe);
